@@ -1,29 +1,24 @@
 name: 📈 주식 브리핑
-
 on:
   schedule:
     - cron: "0 22 * * *"
   workflow_dispatch:
-push:
-    branches:
+  push:
+    branches: [main]
 jobs:
   briefing:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-
     steps:
       - name: 코드 체크아웃
         uses: actions/checkout@v4
-
       - name: Python 설치
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
           cache: "pip"
-
       - name: 라이브러리 설치
         run: pip install -r requirements.txt
-
       - name: 브리핑 실행
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
