@@ -39,7 +39,7 @@ jobs:
             echo "mode=morning" >> $GITHUB_OUTPUT
           elif [ "${{ github.event.schedule }}" = "0 10 * * *" ]; then
             echo "mode=evening" >> $GITHUB_OUTPUT
-          else:
+          else
             echo "mode=morning" >> $GITHUB_OUTPUT
           fi
 
